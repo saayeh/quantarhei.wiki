@@ -13,6 +13,7 @@ Energies are set in cm<sup>-1</sup>:
     en3 = [0.0, 21300]
 
 and positions are in &#8491;  
+
     locations = [[-6.5, -5, 0.0],
                  [-6.5, 0., 0.0],
                  [6.5, -5, 0.0],
@@ -21,6 +22,7 @@ and positions are in &#8491;
                  [10, 2.7, 0.0]]
 
 For transition dipole moments we have 
+
     dipoles = [[-7, 3.2, 0.0],
                [5.5, 3.2, 0.0],
                [5.5, -3.2, 0.0],
