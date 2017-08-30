@@ -102,5 +102,3 @@ We are now ready to plot the absorption spectrum of the aggregate:
 
 [[https://github.com/tmancal74/quantarhei/blob/master/docs/wiki/figs/corfce_om_00001.png]]
 
-
-![here](file:///.file/id=6571367.34957669)
