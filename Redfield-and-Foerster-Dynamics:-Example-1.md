@@ -147,7 +147,15 @@ This command also accepts arguments like ''coherences = False'' in case we are o
     with eigenbasis_of(H):
         pr_r.plot()
 
-This was what standard Redfield theory would produce. In case of strong system-bath interaction, one may apply Foerster theory. For instance, consider 
+For reorg=40 cm<sup>-1</sup>, standard Redfield theory plots the populations for the first 4000 fs in the excitonic basis as
+
+[[https://github.com/saayeh/quantarhei/blob/master/R_excitonic_Example1.png]]
+
+and in the site basis for the first 1000 fs:
+
+[[https://github.com/saayeh/quantarhei/blob/master/R_site_Example1.png]]
+
+In case of strong system-bath interaction, one may apply Foerster theory. For instance, consider 
 
     cfce_params = dict(ftype="OverdampedBrownian",
                                     reorg= 300,
