@@ -173,7 +173,7 @@ We follow the steps that were explained before and set the relaxation theory as
 
 This then describes the dynamics of the system as Foerster theory would do. We will get populations in the excitonic basis:
 
-[[https://github.com/saayeh/quantarhei/blob/master/F_site_Example1.png]]
+[[https://github.com/saayeh/quantarhei/blob/master/F_excitonic_Example1.png]]
 
 and the site basis:
 
