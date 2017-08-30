@@ -1,4 +1,4 @@
-####In version 0.1
+###In version 0.1
 
 ``quantarhei.DFunction``
 * If x-axis has units management (TimeAxis, FrequencyAxis), label is created automatically
