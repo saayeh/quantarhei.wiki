@@ -50,6 +50,7 @@ We assume monomers M1 to M6 take parameters as follows: M1 and M2 have energy en
         mnr[i].position = lcn[i]
     
 Temperature, time axis and correlation functions are also set: 
+
     temperature = 300.0 # in Kelvins
     time = TimeAxis(0.0,10000,1.) # (start, number of steps, time step) in fs
 
@@ -65,6 +66,7 @@ Temperature, time axis and correlation functions are also set:
     with energy_units("1/cm"):
         for j in range(6):
             mnr[j].set_transition_environment((0,1),cfce)
+
 And now we can build the aggregate and add the monomers and couplings to it:
 
     AG = Aggregate("TestAggregate")
@@ -76,18 +78,24 @@ And now we can build the aggregate and add the monomers and couplings to it:
 
     AG.build()
 
+Hamiltonian of the aggregate is then
+ 
     HH = AG.get_Hamiltonian()
 
+One can now call the relaxation tensor with desired theory. Let's use standard Redfield theory for the calculation of absorption spectrum:
+ 
     (RRr,hamr) = AG.get_RelaxationTensor(time,
                                    relaxation_theory="standard_Redfield",
                                    time_dependent=False)
 
+Absorption spectrum is therefore:
    
     a_r = AbsSpect(time, AG, relaxation_tensor=RRr, effective_hamiltonian=hamr)
 
+We are now ready to plot the absorption spectrum of the aggregate:
 
     plt.figure('abs')
 
     with energy_units("1/cm"):
         a_r.calculate(rwa=25000)
-        a_r.plot(axis=[19000,26000,0,numpy.max(a_r.data)*2.1], how = '-g')
+        a_r.plot(axis=[19000,26000,0,numpy.max(a_r.data)*2.1])
