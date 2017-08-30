@@ -1,4 +1,4 @@
-### Redfield Dynamics - example 1:
+### Redfield and Foerster Dynamics - example 1:
 
 First import Quantarhei and related classes:
 
