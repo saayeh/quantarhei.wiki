@@ -8,32 +8,32 @@ First import Quantarhei and related classes:
 Here we study the population dynamics, governed by Redfield theory, in an aggregate
 of molecules. We assume that the molecules are two-level systems whose ground states
 take the same energy 0.0. For simplicity, consider only two types of molecules
-with energies set as follows:
+with energies ($cm^{-1}$) set as follows:
 
     en1 = [0.0, 22500]
     en2 = [0.0, 22000]
 
-We place 8 molecules on a two-dimensional plane with coordinates:
+We place 8 molecules on a two-dimensional plane with coordinates (in \AA):
 
     locations = [[-6.5, -5, 0.0],
-                       [-6.5, 5, 0.0],
-                       [6.5, -5, 0.0],
-                       [6.5, 5, 0.0],
-                       [-20, -5, 0.0], 
-                       [-20, 5, 0.0], 
-                       [20, -5.7, 0.0], 
-                       [20, 5.7, 0.0]]
+                 [-6.5, 5, 0.0],
+                 [6.5, -5, 0.0],
+                 [6.5, 5, 0.0],
+                 [-20, -5, 0.0], 
+                 [-20, 5, 0.0], 
+                 [20, -5.7, 0.0], 
+                 [20, 5.7, 0.0]]
 
 We may also want to assign transition dipole moments to the molecules. The default unit for dipole moments is Debye. A list of moments will look like:
 
     dipoles = [[-5.5, 3.2, 0.0],
-                     [5.5, 3.2, 0.0],
-                     [-5.5, -3.2, 0.0],
-                     [5.5, -3.2, 0.0],
-                     [5.5, 3.2, 0.0],
-                     [5.5, 3.2, 0.0],
-                     [1.6 ,  6.3,  0.0],
-                     [1.6 ,  6.3,  0.0]]
+               [5.5, 3.2, 0.0],
+               [-5.5, -3.2, 0.0],
+               [5.5, -3.2, 0.0],
+               [5.5, 3.2, 0.0],
+               [5.5, 3.2, 0.0],
+               [1.6 ,  6.3,  0.0],
+               [1.6 ,  6.3,  0.0]]
 
 We can now define the monomers using the class Molecule. To have a simpler and more compact look, let's make a list of monomers: mnr. Also, we may want to divide the molecules into two sets, the first 6 molecules with energy en1 and the last 2 with en2. With the same order, they take dipole moments and locations from the lists above. Hence, we make M1, M2, ... and M8 as follows:
 
