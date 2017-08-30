@@ -8,12 +8,12 @@ First import Quantarhei and related classes:
 Here we study the population dynamics, governed by Redfield theory, in an aggregate
 of molecules. We assume that the molecules are two-level systems whose ground states
 take the same energy 0.0. For simplicity, consider only two types of molecules
-with energies ($cm^{-1}$) set as follows:
+with energies (cm^-1) set as follows:
 
     en1 = [0.0, 22500]
     en2 = [0.0, 22000]
 
-We place 8 molecules on a two-dimensional plane with coordinates (in \AA):
+We place 8 molecules on a two-dimensional plane with coordinates (in &Aring;):
 
     locations = [[-6.5, -5, 0.0],
                  [-6.5, 5, 0.0],
