@@ -6,7 +6,7 @@ Here we study a 6-site aggregate made of 3 types of 2-level molecules with energ
     from quantarhei import AbsSpect, Molecule, Aggregate, energy_units, TimeAxis, CorrelationFunction
     from quantarhei.qm import ReducedDensityMatrix
 
-Energies are set in cm<sup>-1<\sup>:
+Energies are set in cm<sup>-1</sup>:
 
     en1 = [0.0, 22500]
     en2 = [0.0, 22000]
