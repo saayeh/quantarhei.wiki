@@ -1,4 +1,4 @@
-### Population dynamics of an 8-site aggregate:
+### Population dynamics of an 8-site aggregate
 
 First import Quantarhei and related classes:
 
