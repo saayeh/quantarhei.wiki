@@ -101,3 +101,6 @@ We are now ready to plot the absorption spectrum of the aggregate:
         a_r.plot(axis=[19000,26000,0,numpy.max(a_r.data)*2.1])
 
 [[https://github.com/tmancal74/quantarhei/blob/master/docs/wiki/figs/corfce_om_00001.png]]
+
+
+![here](file:///.file/id=6571367.34957669)
