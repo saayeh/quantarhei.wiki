@@ -105,4 +105,4 @@ Here is the plot for three values of reorganization energy: 20 cm<sup>-1</sup> (
 [[https://github.com/saayeh/quantarhei/blob/master/abs_Example1.png]]
 
 
-<img src="https://github.com/saayeh/quantarhei/blob/master/abs_Example1.png" width="190">
+<img src="https://github.com/saayeh/quantarhei/blob/master/abs_Example1.png" width="490">
