@@ -35,7 +35,7 @@ We may also want to assign transition dipole moments to the molecules. The defau
                [1.6 , 6.3,  0.0],
                [1.6 , 6.3,  0.0]]
 
-We can now define the monomers using Molecule class. To have a simpler and more compact look, let's make a list of monomers which we call mnr. Assume that the first 6 molecules have energy en1 and the last 2 have en2. With the same order, they take dipole moments and locations from the lists above. Hence, we make M1, M2, ... and M8 as follows:
+We can now define the monomers using Molecule class. To have a simpler and more compact look, let's make a list of monomers which we call mnr. Assume that the first 6 molecules have energy en1 and the last 2 have en2. With the same order, they take dipole moments and locations from the lists above. Hence, we make M0, M1, ... and M7 as follows:
 
     mnr = [] 
 
