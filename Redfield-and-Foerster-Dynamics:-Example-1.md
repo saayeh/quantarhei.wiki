@@ -5,7 +5,7 @@ The followings are Quantarhei classes that we will need in this example:
     from quantarhei import Molecule, Aggregate, energy_units, eigenbasis_of, TimeAxis, CorrelationFunction
     from quantarhei.qm import ReducedDensityMatrix
     
-Here we study the population dynamics, governed by Redfield theory, in an aggregate
+Here we study the population dynamics, governed by Redfield and F&ouml;rster theories, in an aggregate
 of 8 molecules. We assume that the molecules are two-level systems whose ground states
 take the same energy 0.0. For simplicity, consider only two types of molecules
 with energies (in cm<sup>-1</sup>) set as follows:
