@@ -107,7 +107,7 @@ and we can also print it in desired energy units:
     with energy_units("1/cm"):
         print(H.data)
 
-To start simulating the dynamics, let's first define and set the initial reduced density matrix. Quantarhei does it through a class we already imported, and it takes the dimension of the Hamiltonian as its input parameter:
+To start simulating the dynamics, let's first define and set the initial reduced density matrix. Quantarhei does it through a class we already imported, and it takes the dimension of the Hamiltonian as its input parameter (here `H.dim=9`):
 
     rho_i = ReducedDensityMatrix(dim=H.dim) 
     
@@ -115,7 +115,7 @@ To start simulating the dynamics, let's first define and set the initial reduced
         rho_i.data[1,1] = 0.3
         rho_i.data[3,3] = 0.7
             
-In this way, we specifically set the initial density matrix in the site basis. For instance, here sites 1 and 3 are initially populated. Instead, we could initialize the system in the excitonic basis using the context eigenbasis_of(H):
+In this way, we specifically set the initial density matrix in the site basis. For instance, here sites 1 and 3 are initially populated. Note that the the population of the first site is in `rho_i.data[1,1]` and not `rho_i.data[0,0]`. Instead of the site basis, we could initialize the system in the excitonic basis using the context eigenbasis_of(H):
 
     with energy_units("1/cm"):
         with eigenbasis_of(H):
