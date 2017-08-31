@@ -149,11 +149,11 @@ This command also accepts arguments like ''coherences = False'' in case we are o
 
 For reorg=40 cm<sup>-1</sup>, standard Redfield theory plots the populations for the first 4000 fs in the excitonic basis as
 
-[[https://github.com/saayeh/quantarhei/blob/master/R_excitonic_Example1.png]]
+<img src="https://github.com/saayeh/quantarhei/blob/master/R_excitonic_Example1.png" width="520">
 
 and in the site basis for the first 1000 fs:
 
-[[https://github.com/saayeh/quantarhei/blob/master/R_site_Example1.png]]
+<img src="https://github.com/saayeh/quantarhei/blob/master/R_site_Example1.png" width="520">
 
 In case of strong system-bath interaction, one may apply Foerster theory. For instance, consider 
 
@@ -173,9 +173,9 @@ We follow the steps that were explained before and set the relaxation theory as
 
 This then describes the dynamics of the system as Foerster theory would do. We will get populations in the excitonic basis:
 
-[[https://github.com/saayeh/quantarhei/blob/master/F_excitonic_Example1.png]]
+<img src="https://github.com/saayeh/quantarhei/blob/master/F_excitonic_Example1.png" width="520">
 
 and the site basis:
 
-[[https://github.com/saayeh/quantarhei/blob/master/F_site_Example1.png]]
+<img src="https://github.com/saayeh/quantarhei/blob/master/F_site_Example1.png" width="520">
 
