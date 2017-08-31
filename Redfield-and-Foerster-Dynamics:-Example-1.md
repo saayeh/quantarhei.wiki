@@ -116,10 +116,9 @@ To start simulating the dynamics, let's first define and set the initial reduced
             
 In this way, we specifically set the initial density matrix in the site basis. For instance, here sites 0 and 2 are initially populated. Note that the the population of the first site is in `rho_i.data[1,1]` and not `rho_i.data[0,0]`. Instead of the site basis, we could initialize the system in the excitonic basis using the context `eigenbasis_of(H)`:
 
-    with energy_units("1/cm"):
-        with eigenbasis_of(H):
-            rho_i.data[1,1] = 0.3
-            rho_i.data[3,3] = 0.7
+    with eigenbasis_of(H):
+        rho_i.data[1,1] = 0.3
+        rho_i.data[3,3] = 0.7
             
 rho_i then needs to be normalized for which we use:
 
