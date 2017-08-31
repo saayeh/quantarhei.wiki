@@ -103,3 +103,6 @@ We are now ready to plot the absorption spectrum of the aggregate:
 Here is the plot for three values of reorganization energy: 20 cm<sup>-1</sup> (blue), 70 cm<sup>-1</sup> (red), 140 cm<sup>-1</sup> (green).
 
 [[https://github.com/saayeh/quantarhei/blob/master/abs_Example1.png]]
+
+
+<img src="https://github.com/saayeh/quantarhei/blob/master/abs_Example1.png" width="48">
