@@ -103,3 +103,5 @@ We are now ready to plot the absorption spectrum of the aggregate:
 Here is the plot for three values of reorganization energy: 20 cm<sup>-1</sup> (blue), 70 cm<sup>-1</sup> (red), 140 cm<sup>-1</sup> (green).
 
 <img src="https://github.com/saayeh/quantarhei/blob/master/abs_Example1.png" width="520">
+
+Broadening of the spectrum as reorganization energy increases can clearly be seen. One could also set ``relaxation_theory="standard_Foerster"'' and get the absorption spectrum calculated by F&oulm;rster theory.
