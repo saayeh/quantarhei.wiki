@@ -153,7 +153,28 @@ and the result is
 
 <img src="https://github.com/saayeh/quantarhei/blob/master/R_excitonic_Example1.png" width="520">
 
-for the first 4000 fs. In case of strong system-bath interaction, F&ouml;rster theory is a better effective theory to describe the dynamics. For instance, consider 
+for the first 4000 fs. A simple code could clearly show that these excitonic states approach thermal equilibrium. We extend `time` to 60,000 fs to give enough time for thermaliztion. To draw the thermal states, one also needs to import `kB_intK` as
+
+    from quantarhei.core.units import kB_intK
+
+and then we can simply add thermal states to the excitonic plot:
+
+    with eigenbasis_of(H):
+        pop = numpy.zeros((time.length,9),dtype=numpy.float64)
+        tpop = 0.0
+        for i in range(1,H.dim):
+            pop[:,i] = numpy.exp(-H.data[i,i]/(temperature*kB_intK))
+            tpop += pop[1,i]
+
+    pop[:,:] = numpy.real((pop[:,:]/tpop))
+    for i in range(8):
+        plt.plot(time.data, pop[:,i+1], '--k')
+
+The resulting plot is then 
+
+<img src="https://github.com/saayeh/quantarhei/blob/master/R_excitonic_thermal_Example1.png" width="520">
+
+In case of strong system-bath interaction, F&ouml;rster theory is a better effective theory to describe the dynamics. For instance, consider 
 
     cfce_params = dict(ftype="OverdampedBrownian",
                                     reorg= 300,
