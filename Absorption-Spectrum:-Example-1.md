@@ -1,6 +1,6 @@
 ### Absorption Spectrum of a 6-site aggregate
 
-Here we study a 6-site aggregate made of 3 types of 2-level molecules with energies en1, en2 and en3. To start, let's first import necessary classes:
+Here we study a 6-site aggregate made of 3 types of 2-level molecules with energies en1, en2 and en3. Quantarhei can plot the absorption spectrum of such aggregate through standard Redfield and F&ouml;rster calculations. To start, let's first import necessary classes:
 
     import matplotlib.pylab as plt
     from quantarhei import AbsSpect, Molecule, Aggregate, energy_units, TimeAxis, CorrelationFunction
@@ -12,7 +12,7 @@ The following values of energy are assumed in cm<sup>-1</sup> and we will later 
     en2 = [0.0, 22000]
     en3 = [0.0, 21300]
 
-and positions are in &#8491;  
+Positions are in &#8491;:  
 
     locations = [[-6.5, -12, 0.0],
                  [-6.5, 0., 0.0],
@@ -21,16 +21,16 @@ and positions are in &#8491;
                  [20, -2.4, 0.0], 
                  [10, 2.7, 0.0]]
 
-For transition dipole moments we have 
+For transition dipole moments (Debye) we have 
 
     dipoles = [[-5.5, 3.2, 0.0],
                [5.5, 3.2, 0.0],
                [3.5, -3.2, 0.0],
                [-3.5, -3.2, 0.0],
-               [1.6 ,  6.3,  0.0],
-               [1.6 ,  6.3,  0.0]]
+               [1.6 , 6.3,  0.0],
+               [1.6 , 6.3,  0.0]]
 
-We assume monomers M1 to M6 take parameters as follows: M1 and M2 have energy en1, M3 and M4 have en2, and the last two have en3:    
+We assume monomers M0 to M5 take parameters as follows: M0 and M1 have energy en1, M2 and M3 have en2, and the last two take en3:    
                  
     mnr = [] 
     with energy_units("1/cm"):
@@ -67,9 +67,9 @@ Temperature, time axis and correlation functions are also set:
         for j in range(6):
             mnr[j].set_transition_environment((0,1),cfce)
 
-And now we can build the aggregate and add the monomers and couplings to it:
+Now we can build the aggregate "SixSiteAgg" and add the monomers and couplings to it:
 
-    AG = Aggregate("TestAggregate")
+    AG = Aggregate("SixSiteAgg")
 
     for i in range(6):
         AG.add_Molecule(mnr[i])
@@ -82,7 +82,7 @@ Hamiltonian of the aggregate is then
  
     HH = AG.get_Hamiltonian()
 
-One can now call the relaxation tensor with desired theory. Let's use standard Redfield theory for the calculation of absorption spectrum:
+One can now call the relaxation tensor with desired theory for the calculation of absorption spectrum. Let's use standard Redfield theory:
  
     (RRr,hamr) = AG.get_RelaxationTensor(time,
                                    relaxation_theory="standard_Redfield",
@@ -92,7 +92,7 @@ Absorption spectrum is therefore:
    
     a_r = AbsSpect(time, AG, relaxation_tensor=RRr, effective_hamiltonian=hamr)
 
-We are now ready to plot the absorption spectrum of the aggregate:
+We are now ready to plot it:
 
     plt.figure('abs')
 
