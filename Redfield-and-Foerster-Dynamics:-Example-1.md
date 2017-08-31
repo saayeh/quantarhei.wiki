@@ -155,7 +155,7 @@ and in the site basis for the first 1000 fs:
 
 <img src="https://github.com/saayeh/quantarhei/blob/master/R_site_Example1.png" width="520">
 
-In case of strong system-bath interaction, one may apply Foerster theory. For instance, consider 
+In case of strong system-bath interaction, one may apply F&ouml;rster theory. For instance, consider 
 
     cfce_params = dict(ftype="OverdampedBrownian",
                                     reorg= 300,
