@@ -104,4 +104,4 @@ Here is the plot for three values of reorganization energy: 20 cm<sup>-1</sup> (
 
 <img src="https://github.com/saayeh/quantarhei/blob/master/abs_Example1.png" width="520">
 
-Broadening of the spectrum as reorganization energy increases can clearly be seen. One could also set ``relaxation_theory="standard_Foerster"'' and get the absorption spectrum calculated by F&oulm;rster theory.
+Broadening of the spectrum as reorganization energy increases can clearly be seen. One could also set `relaxation_theory="standard_Foerster"` and get the absorption spectrum calculated by F&ouml;rster theory.
