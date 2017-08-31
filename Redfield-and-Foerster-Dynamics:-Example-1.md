@@ -171,11 +171,11 @@ We follow the steps that were explained before and set the relaxation theory as 
                                              
     pr_f = prop_r.propagate(rho_i, method="short-exp")
 
-which results in populations in the excitonic basis:
-
-<img src="https://github.com/saayeh/quantarhei/blob/master/F_excitonic_Example1.png" width="520">
-
-and in the site basis:
+which results in populations in the site basis:
 
 <img src="https://github.com/saayeh/quantarhei/blob/master/F_site_Example1.png" width="520">
+
+and in the excitonic basis:
+
+<img src="https://github.com/saayeh/quantarhei/blob/master/F_excitonic_Example1.png" width="520">
 
