@@ -171,7 +171,7 @@ We follow the steps that were explained before and set the relaxation theory as
                                              
     pr_f = prop_r.propagate(rho_i, method="short-exp")
 
-This then describes the dynamics of the system as Foerster theory would do. We will get populations in the excitonic basis:
+This then describes the dynamics of the system as F ouml; rster theory would do. We will get populations in the excitonic basis:
 
 <img src="https://github.com/saayeh/quantarhei/blob/master/F_excitonic_Example1.png" width="520">
 
