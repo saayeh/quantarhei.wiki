@@ -1,6 +1,6 @@
 ### Absorption Spectrum of a Dimer
 
-Here we study a dimer made of 2 types of 2-level molecules. Quantarhei can plot the absorption spectrum of such aggregate through standard Redfield and F&ouml;rster calculations. 
+We study a dimer made of 2 types of 2-level molecules. Quantarhei can plot the absorption spectrum of such aggregate through standard Redfield and F&ouml;rster calculations as was explained in ... Here we want to take different values for the energy of the second molecule and plot their absorption spectrum. An easy way to do so is to define a function to make the aggregate.    
 
 First we import necessary classes:
 
@@ -8,13 +8,13 @@ First we import necessary classes:
     from quantarhei import AbsSpect, Molecule, Aggregate, energy_units, TimeAxis, CorrelationFunction
     from quantarhei.qm import ReducedDensityMatrix
 
-Temperature, time axis and correlation functions are also set: 
+Temperature, time axis and correlation functions are also set. We consider reorganization energy `reorg = 40`.
 
     temperature = 300.0 # in Kelvins
     time = TimeAxis(0.0,2000,1.) # (start, number of steps, time step) in fs
 
     cfce_params = dict(ftype="OverdampedBrownian",
-                   reorg= 20,
+                   reorg= 40,
                    cortime=60.0,
                    T=temperature,
                    matsubara=20)
