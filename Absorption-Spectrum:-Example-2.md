@@ -6,9 +6,8 @@ First we import necessary classes:
 
     import matplotlib.pylab as plt
     from quantarhei import AbsSpect, Molecule, Aggregate, energy_units, TimeAxis, CorrelationFunction
-    from quantarhei.qm import ReducedDensityMatrix
 
-Temperature, time axis and correlation functions are also set. We consider reorganization energy `reorg = 40`.
+Temperature, time axis and correlation functions are also set. We consider reorganization energy `reorg = 40`:
 
     temperature = 300.0 # in Kelvins
     time = TimeAxis(0.0,2000,1.) # (start, number of steps, time step) in fs
@@ -23,7 +22,7 @@ Temperature, time axis and correlation functions are also set. We consider reorg
         cfce = CorrelationFunction(time,cfce_params)
 
 
-Positions (&#8491;) and dipole moments (D) are also set:  
+Lists of positions (&#8491;) and transition dipole moments (D) are considered as:  
 
     locations = [[-6.5, -12, 0.0],
                  [-6.5, 0., 0.0]]
@@ -31,11 +30,14 @@ Positions (&#8491;) and dipole moments (D) are also set:
     dipoles = [[-5.5, 3.2, 0.0],
                [5.5, 3.2, 0.0]]
 
-We define a function `makeAgg` which gets transition energy of the second molecule and returns the aggregate:
+Let's assume that the first molecule has energy
+
+        energy1 = [0., 22500]
+
+Now we define a function `makeAgg` which gets transition energy of the second molecule and returns the aggregate:
 
     def makeAgg(en2_value):
 
-        energy1 = [0., 22500]
         energy2 = [0, en2_value]
     
         with energy_units("1/cm"):                
@@ -67,7 +69,9 @@ We define a function `makeAgg` which gets transition energy of the second molecu
 We can now plot the absorption spectrum for a list of values of energy2. Suppose that
 
     en2_list = [21600, 21800, 22000, 22200, 224000, 22600, 22800]
-    
+
+The value of resonance coupling between the monomers is 162.09 cm<sup>-1</sup> which is considerably larger than reorganization energy. Redfield theory is hence reasonable to be applied for the calculation of absorption spectra: 
+     
     for energy2val in en2_list:
         Agg = makeAgg(energy2val)
 
