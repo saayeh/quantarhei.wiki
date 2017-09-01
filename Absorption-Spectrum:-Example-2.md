@@ -30,7 +30,7 @@ Lists of positions (&#8491;) and transition dipole moments (D) are considered as
     dipoles = [[-5.5, 3.2, 0.0],
                [5.5, 3.2, 0.0]]
 
-Let's assume that the first molecule has energy
+Let's assume that the first molecule has first excited energy = 22500 cm<sup>-1</sup>:
 
         energy1 = [0., 22500]
 
@@ -55,7 +55,7 @@ Now we define a function `makeAgg` which gets transition energy of the second mo
                 monomers[j].set_transition_environment((0,1),cfce)
 
 
-        Agg = Aggregate("Dimer" + str(en2_value))
+        Agg = Aggregate("Dimer" + str(en2_value))   # we want dimers have distinct names
 
         for i in range(2):
             Agg.add_Molecule(monomers[i])
@@ -66,11 +66,11 @@ Now we define a function `makeAgg` which gets transition energy of the second mo
     
         return Agg
 
-We can now plot the absorption spectrum for a list of values of energy2. Suppose that
+We can now plot the absorption spectrum for different values of energy2. Suppose a list of such values:
 
-    en2_list = [21600, 21800, 22000, 22200, 224000, 22600, 22800]
+    en2_list = [21600, 22000, 22400, 22800, 23200]
 
-The value of resonance coupling between the monomers is 162.09 cm<sup>-1</sup> which is considerably larger than reorganization energy. Redfield theory is hence reasonable to be applied for the calculation of absorption spectra: 
+Resonance coupling between the monomers, dipole-dipole coupling, is 162.09 cm<sup>-1</sup> which is considerably larger than the assumed reorganization energy `reorg = 40`. Redfield theory is hence capable of calculating the absorption spectra. We saw in [[Absorption Spectrum: Example 1|Absorption Spectrum: Example 1]] that `AbsSpect` has module `plot`. One may want to instead 
      
     for energy2val in en2_list:
         Agg = makeAgg(energy2val)
