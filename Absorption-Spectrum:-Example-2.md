@@ -1,43 +1,17 @@
 ### Absorption Spectrum of a Dimer
 
-Here we study a 6-site aggregate made of 3 types of 2-level molecules with energies en1, en2 and en3. Quantarhei can plot the absorption spectrum of such aggregate through standard Redfield and F&ouml;rster calculations. To start, let's first import necessary classes:
+Here we study a dimer made of 2 types of 2-level molecules. Quantarhei can plot the absorption spectrum of such aggregate through standard Redfield and F&ouml;rster calculations. 
+
+First we import necessary classes:
 
     import matplotlib.pylab as plt
     from quantarhei import AbsSpect, Molecule, Aggregate, energy_units, TimeAxis, CorrelationFunction
     from quantarhei.qm import ReducedDensityMatrix
 
-The following values of energy are assumed in cm<sup>-1</sup> and we will later use the energy unit context:
-
-    en1 = [0.0, 22500]
-    en2 = [0.0, 22000]
-
-Positions are in &#8491;:  
-
-    locations = [[-6.5, -12, 0.0],
-                 [-6.5, 0., 0.0]]
-
-For transition dipole moments (Debye) we have 
-
-    dipoles = [[-5.5, 3.2, 0.0],
-               [5.5, 3.2, 0.0]]
-
-We assume monomers M0 to M5 take parameters as follows: M0 and M1 have energy en1, M2 and M3 have en2, and the last two take en3:    
-                 
-    mnr = [] 
-    with energy_units("1/cm"):
-        for i in range(2): 
-            mnr.append(Molecule("M" + str(i), en1))
-            mnr[i].set_dipole(0,1,dipoles[i])
-        
- Positions are also assigned to the monomers through       
-
-    for i in range(2):
-        mnr[i].position = lcn[i]
-    
 Temperature, time axis and correlation functions are also set: 
 
     temperature = 300.0 # in Kelvins
-    time = TimeAxis(0.0,10000,1.) # (start, number of steps, time step) in fs
+    time = TimeAxis(0.0,2000,1.) # (start, number of steps, time step) in fs
 
     cfce_params = dict(ftype="OverdampedBrownian",
                    reorg= 20,
@@ -48,44 +22,69 @@ Temperature, time axis and correlation functions are also set:
     with energy_units("1/cm"):
         cfce = CorrelationFunction(time,cfce_params)
 
-    with energy_units("1/cm"):
-        for j in range(6):
-            mnr[j].set_transition_environment((0,1),cfce)
 
-Now we can build the aggregate "SixSiteAgg" and add the monomers and couplings to it:
+Positions (&#8491;) and dipole moments (D) are also set:  
 
-    AG = Aggregate("Dimer")
+    locations = [[-6.5, -12, 0.0],
+                 [-6.5, 0., 0.0]]
 
-    for i in range(6):
-        AG.add_Molecule(mnr[i])
+    dipoles = [[-5.5, 3.2, 0.0],
+               [5.5, 3.2, 0.0]]
 
-    AG.set_coupling_by_dipole_dipole(epsr = 1.0)
+We define a function `makeAgg` which gets transition energy of the second molecule and returns the aggregate:
 
-    AG.build()
+    def makeAgg(en2_value):
 
-Hamiltonian of the aggregate is then
- 
-    HH = AG.get_Hamiltonian()
+        energy1 = [0., 22500]
+        energy2 = [0, en2_value]
+    
+        with energy_units("1/cm"):                
+             monomers = [Molecule("M1", energy1),
+                         Molecule("M2", energy2)]
+              
 
-One can now call the relaxation tensor with desired theory for the calculation of absorption spectrum. Let's use standard Redfield theory:
- 
-    (RRr,hamr) = AG.get_RelaxationTensor(time,
+        for i in range(2):
+            monomers[i].set_dipole(0,1,dipoles[i])
+            monomers[i].position = locations[i]
+    
+
+        with energy_units("1/cm"):
+            for j in range(2):
+                monomers[j].set_transition_environment((0,1),cfce)
+
+
+        Agg = Aggregate("Dimer" + str(en2_value))
+
+        for i in range(2):
+            Agg.add_Molecule(monomers[i])
+
+        Agg.set_coupling_by_dipole_dipole(epsr = 1.0)
+
+        Agg.build()
+    
+        return Agg
+
+We can now plot the absorption spectrum for a list of values of energy2. Suppose that
+
+    en2_list = [21600, 21800, 22000, 22200, 224000, 22600, 22800]
+    
+    for energy2val in en2_list:
+        Agg = makeAgg(energy2val)
+
+        (RRr,hamr) = Agg.get_RelaxationTensor(time,
                                    relaxation_theory="standard_Redfield",
                                    time_dependent=False)
 
-Absorption spectrum is therefore:
    
-    a_r = AbsSpect(time, AG, relaxation_tensor=RRr, effective_hamiltonian=hamr)
+        a_r = AbsSpect(time, Agg, relaxation_tensor=RRr, effective_hamiltonian=hamr)
 
-We are now ready to plot it:
 
-    plt.figure('abs')
+        plt.figure('Dimer Absorption Spectrum')
 
-    with energy_units("1/cm"):
-        a_r.calculate(rwa=25000)
-        a_r.plot(axis=[19000,26000,0,numpy.max(a_r.data)*2.1])
+        with energy_units("1/cm"):
+            a_r.calculate(rwa=25000)
+            a_r.plot(axis=[19000,30000,0,np.max(a_r.data)*2.1], how = '-g')
 
-Here is the plot for three values of reorganization energy: 20 cm<sup>-1</sup> (blue), 70 cm<sup>-1</sup> (red), 140 cm<sup>-1</sup> (green).
 
 <img src="https://github.com/saayeh/quantarhei/blob/master/abs_Example1.png" width="520">
 
