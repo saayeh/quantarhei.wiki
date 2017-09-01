@@ -90,5 +90,5 @@ Resonance coupling between the monomers, dipole-dipole coupling, is 162.09 cm<su
             a_r.plot(axis=[19000,30000,0,np.max(a_r.data)*2.1], how = '-g')
 
 
-<img src="https://github.com/saayeh/quantarhei/blob/master/AbsSpec_Example2.png" width="520">
+<img src="https://github.com/saayeh/quantarhei/blob/master/AbsSpec_Example2.jpg" width="520">
 
