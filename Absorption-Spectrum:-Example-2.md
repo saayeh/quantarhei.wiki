@@ -1,15 +1,15 @@
 ### Absorption Spectrum of a Dimer
 
-We study a dimer made of 2 types of 2-level molecules. Quantarhei can plot the absorption spectrum of such aggregate through standard Redfield and F&ouml;rster calculations as was explained in [[Absorption Spectrum: Example 1|Absorption Spectrum: Example 1]]. This example shows how `AbsSpect` can be called inside a loop to plot the spectrum for different values of transition energies. An easy way to do so is to define a function to make the aggregate.    
+We study a dimer made of 2 types of 2-level molecules. Quantarhei can plot the absorption spectrum of such aggregate through standard Redfield and F&ouml;rster calculations as was explained in [[Absorption Spectrum: Example 1|Absorption Spectrum: Example 1]]. This example shows how `AbsSpect` can be called inside a loop to plot the spectrum for different values of transition energy.     
 
 First we import necessary classes:
 
     import matplotlib.pylab as plt
     from quantarhei import AbsSpect, Molecule, Aggregate, energy_units, TimeAxis, CorrelationFunction
 
-Temperature, time axis and correlation functions are also set. We consider reorganization energy `reorg = 40`:
+Temperature, time axis and correlation functions are set. We consider reorganization energy `reorg = 40`:
 
-    temperature = 300.0 # in Kelvins
+    temperature = 300.0 # in Kelvin
     time = TimeAxis(0.0,2000,1.) # (start, number of steps, time step) in fs
 
     cfce_params = dict(ftype="OverdampedBrownian",
@@ -22,7 +22,7 @@ Temperature, time axis and correlation functions are also set. We consider reorg
         cfce = CorrelationFunction(time,cfce_params)
 
 
-Lists of positions (&#8491;) and transition dipole moments (D) are considered as:  
+Lists of positions (&#8491;) and transition dipole moments (D) of the two molecules are defined as:  
 
     locations = [[-6.5, -12, 0.0],
                  [-6.5, 0., 0.0]]
@@ -30,11 +30,11 @@ Lists of positions (&#8491;) and transition dipole moments (D) are considered as
     dipoles = [[-5.5, 3.2, 0.0],
                [5.5, 3.2, 0.0]]
 
-Let's assume that the first molecule has first excited energy = 22500 cm<sup>-1</sup>:
+Let's assume that the first molecule has first excited energy = 22500 cm<sup>-1</sup>. We keep this parameter fixed through this example:
 
         energy1 = [0., 22500]
 
-Now we define a function `makeAgg` which gets transition energy of the second molecule and returns the aggregate:
+Now we define a function `makeAgg` which takes transition energy of the second molecule, builds the monomers and returns the aggregate:
 
     def makeAgg(en2_value):
 
@@ -71,13 +71,13 @@ We can now plot the absorption spectrum for different values of energy2. Suppose
 
     en2_list = [21600, 22000, 22400, 22800, 23200]
 
-Resonance coupling between the monomers, dipole-dipole coupling, is 162.09 cm<sup>-1</sup> which is considerably larger than the assumed reorganization energy `reorg = 40`. Redfield theory is hence capable of calculating the absorption spectra. We saw in [[Absorption Spectrum: Example 1|Absorption Spectrum: Example 1]] that `AbsSpect` has module `plot`. One may want to instead directly use the data from `AbsSpect` and plot the spectrum. To do so, `a_r.axis.data` and `a_r.data` are respectively the horizontal and vertical axes of `plt.plot`. A simple code is shown here for demonstration:
+Resonance coupling between the monomers, dipole-dipole coupling, is 162.09 cm<sup>-1</sup> which is considerably larger than the assumed reorganization energy `reorg = 40`. Redfield theory is hence capable of calculating the absorption spectra. We saw in [[Absorption Spectrum: Example 1|Absorption Spectrum: Example 1]] that `AbsSpect` has module `plot`. Instead of using this module, one may want to directly use the data from `AbsSpect` and plot the spectrum using `plt.plot`. In this case, `a_r.axis.data` and `a_r.data` are respectively the horizontal and vertical axes of `plt.plot`. A simple code is shown here for demonstration:
      
     fig = plt.figure('Absorption Spectra')
 
     ax = fig.add_subplot(1,1,1)
     handles, labels = ax.get_legend_handles_labels()
-    clrs = ['b', 'c', 'g', 'm', 'r']
+    clrs = ['b', 'c', 'g', 'm', 'r']   # selected colors for different spectra
 
     for i in range(len(en2_list)):
         Agg = makeAgg(en2_list[i])
@@ -99,6 +99,7 @@ Resonance coupling between the monomers, dipole-dipole coupling, is 162.09 cm<su
     plt.xlabel("$\omega$ $(\mathrm{cm}^{-1})$", fontsize = 16)
     plt.ylabel('$\\alpha (\omega)\ [\mathrm{a.u.}]$', fontsize = 16)
 
+which results in 
 
 <img src="https://github.com/saayeh/quantarhei/blob/master/AbsSpec_Example2.png" width="520">
 
