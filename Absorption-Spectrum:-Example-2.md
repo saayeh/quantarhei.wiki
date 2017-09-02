@@ -32,7 +32,7 @@ Lists of positions (&#8491;) and transition dipole moments (D) of the two molecu
 
 Let's assume that the first molecule has first excited energy = 22500 cm<sup>-1</sup>. We keep this parameter fixed through this example:
 
-        energy1 = [0., 22500]
+    energy1 = [0., 22500]
 
 Now we define a function `makeAgg` which takes transition energy of the second molecule, builds the monomers and returns the aggregate:
 
