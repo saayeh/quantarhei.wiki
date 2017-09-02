@@ -13,10 +13,10 @@ Temperature, time axis and correlation functions are also set. We consider reorg
     time = TimeAxis(0.0,2000,1.) # (start, number of steps, time step) in fs
 
     cfce_params = dict(ftype="OverdampedBrownian",
-                   reorg= 40,
-                   cortime=60.0,
-                   T=temperature,
-                   matsubara=20)
+                       reorg= 40,
+                       cortime=60.0,
+                       T=temperature,
+                       matsubara=20)
 
     with energy_units("1/cm"):
         cfce = CorrelationFunction(time,cfce_params)
@@ -38,8 +38,7 @@ Now we define a function `makeAgg` which gets transition energy of the second mo
 
     def makeAgg(en2_value):
 
-        energy1 = [0., 22500]
-        energy2 = [0, en2_value]
+        energy2 = [0., en2_value]
     
         with energy_units("1/cm"):                
              monomers = [Molecule("M1", energy1),
@@ -56,7 +55,7 @@ Now we define a function `makeAgg` which gets transition energy of the second mo
                 monomers[j].set_transition_environment((0,1),cfce)
 
 
-        Agg = Aggregate("Dimer" + str(en2_value))
+        Agg = Aggregate("Dimer" + str(en2_value)) # naming a dimer with the energy of its 2nd molecule
 
         for i in range(2):
             Agg.add_Molecule(monomers[i])
@@ -72,7 +71,7 @@ We can now plot the absorption spectrum for different values of energy2. Suppose
 
     en2_list = [21600, 22000, 22400, 22800, 23200]
 
-Resonance coupling between the monomers, dipole-dipole coupling, is 162.09 cm<sup>-1</sup> which is considerably larger than the assumed reorganization energy `reorg = 40`. Redfield theory is hence capable of calculating the absorption spectra. We saw in [[Absorption Spectrum: Example 1|Absorption Spectrum: Example 1]] that `AbsSpect` has module `plot`. One may want to instead 
+Resonance coupling between the monomers, dipole-dipole coupling, is 162.09 cm<sup>-1</sup> which is considerably larger than the assumed reorganization energy `reorg = 40`. Redfield theory is hence capable of calculating the absorption spectra. We saw in [[Absorption Spectrum: Example 1|Absorption Spectrum: Example 1]] that `AbsSpect` has module `plot`. One may want to instead directly use the data from `AbsSpect` and plot the spectrum. To do so, `a_r.axis.data` and `a_r.data` are respectively the horizontal and vertical axes of `plt.plot`. A simple code is shown here for demonstration:
      
     fig = plt.figure('Absorption Spectra')
 
@@ -80,8 +79,8 @@ Resonance coupling between the monomers, dipole-dipole coupling, is 162.09 cm<su
     handles, labels = ax.get_legend_handles_labels()
     clrs = ['b', 'c', 'g', 'm', 'r']
 
-    for i in range(len(en2_vals)):
-        Agg = makeAgg(en2_vals[i])
+    for i in range(len(en2_list)):
+        Agg = makeAgg(en2_list[i])
 
         (RRr,hamr) = Agg.get_RelaxationTensor(time,
                                    relaxation_theory="standard_Redfield",
@@ -93,7 +92,7 @@ Resonance coupling between the monomers, dipole-dipole coupling, is 162.09 cm<su
 
         with energy_units("1/cm"):
             a_r.calculate(rwa=25000)
-            plt.plot(a_r.axis.data, a_r.data, color = clrs[i], linewidth=2, label = str(en2_vals[i]))
+            plt.plot(a_r.axis.data, a_r.data, color = clrs[i], linewidth = 2, label = str(en2_list[i]))
         
     ax.legend(loc = 'upper-right')
     plt.xlim(20500,24000)        
