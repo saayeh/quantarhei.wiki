@@ -38,6 +38,7 @@ Now we define a function `makeAgg` which gets transition energy of the second mo
 
     def makeAgg(en2_value):
 
+        energy1 = [0., 22500]
         energy2 = [0, en2_value]
     
         with energy_units("1/cm"):                
@@ -55,7 +56,7 @@ Now we define a function `makeAgg` which gets transition energy of the second mo
                 monomers[j].set_transition_environment((0,1),cfce)
 
 
-        Agg = Aggregate("Dimer" + str(en2_value))   # we want dimers have distinct names
+        Agg = Aggregate("Dimer" + str(en2_value))
 
         for i in range(2):
             Agg.add_Molecule(monomers[i])
@@ -66,14 +67,21 @@ Now we define a function `makeAgg` which gets transition energy of the second mo
     
         return Agg
 
+
 We can now plot the absorption spectrum for different values of energy2. Suppose a list of such values:
 
     en2_list = [21600, 22000, 22400, 22800, 23200]
 
 Resonance coupling between the monomers, dipole-dipole coupling, is 162.09 cm<sup>-1</sup> which is considerably larger than the assumed reorganization energy `reorg = 40`. Redfield theory is hence capable of calculating the absorption spectra. We saw in [[Absorption Spectrum: Example 1|Absorption Spectrum: Example 1]] that `AbsSpect` has module `plot`. One may want to instead 
      
-    for energy2val in en2_list:
-        Agg = makeAgg(energy2val)
+    fig = plt.figure('Absorption Spectra')
+
+    ax = fig.add_subplot(1,1,1)
+    handles, labels = ax.get_legend_handles_labels()
+    clrs = ['b', 'c', 'g', 'm', 'r']
+
+    for i in range(len(en2_vals)):
+        Agg = makeAgg(en2_vals[i])
 
         (RRr,hamr) = Agg.get_RelaxationTensor(time,
                                    relaxation_theory="standard_Redfield",
@@ -83,11 +91,14 @@ Resonance coupling between the monomers, dipole-dipole coupling, is 162.09 cm<su
         a_r = AbsSpect(time, Agg, relaxation_tensor=RRr, effective_hamiltonian=hamr)
 
 
-        plt.figure('Dimer Absorption Spectrum')
-
         with energy_units("1/cm"):
             a_r.calculate(rwa=25000)
-            a_r.plot(axis=[19000,30000,0,np.max(a_r.data)*2.1], how = '-g')
+            plt.plot(a_r.axis.data, a_r.data, color = clrs[i], linewidth=2, label = str(en2_vals[i]))
+        
+    ax.legend(loc = 'upper-right')
+    plt.xlim(20500,24000)        
+    plt.xlabel("$\omega$ $(\mathrm{cm}^{-1})$", fontsize = 16)
+    plt.ylabel('$\\alpha (\omega)\ [\mathrm{a.u.}]$', fontsize = 16)
 
 
 <img src="https://github.com/saayeh/quantarhei/blob/master/AbsSpec_Example2.png" width="520">
