@@ -1,6 +1,6 @@
 ### Absorption Spectrum of a Dimer
 
-We study a dimer made of 2 types of 2-level molecules. Quantarhei can plot the absorption spectrum of such aggregate through standard Redfield and F&ouml;rster calculations as was explained in [[Absorption Spectrum: Example 1|Absorption Spectrum: Example 1]] Here we want to take different values for the energy of the second molecule and plot their absorption spectrum. An easy way to do so is to define a function to make the aggregate.    
+We study a dimer made of 2 types of 2-level molecules. Quantarhei can plot the absorption spectrum of such aggregate through standard Redfield and F&ouml;rster calculations as was explained in [[Absorption Spectrum: Example 1|Absorption Spectrum: Example 1]]. This example shows how `AbsSpect` can be called inside a loop to plot the spectrum for different values of transition energies. An easy way to do so is to define a function to make the aggregate.    
 
 First we import necessary classes:
 
